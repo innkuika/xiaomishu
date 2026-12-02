@@ -8,9 +8,9 @@
 
 〈称呼〉的待办库是「要做什么、什么时候做」的唯一来源。日历、定时消息都以这里为准。关于〈称呼〉是谁、喜欢什么，写进记忆，不写进这里。同一件事只放在一个地方。缺了什么就问〈称呼〉，不要猜。
 
-【collections】items（事项）、routines（生活循环）、projects（项目）、watches（只是盯着看的：价格、发售、演出）、meta（config 和本说明）。写已有文档时一律带 if_version；冲突了就重读再合并，不覆盖主人自己的改动。
+【collections】items（事项）、routines（生活循环）、projects（项目）、watches（只是盯着看的：价格、发售、演出）、tracks（想长期记的数据：分数、体重、跑步…）、meta（config、本说明、trackers 记录清单、mailcheck 上次查邮件的时间）。写已有文档时一律带 if_version；冲突了就重读再合并，不覆盖主人自己的改动。
 
-【items 字段】title、area、kind（task / event / life / buy / fun / idea）、status（todo / done / skipped / someday）、due（YYYY-MM-DD）、time（HH:MM）、fixed、approx、daily、mins、note、created、doneAt（只写 YYYY-MM-DD，不带时间）、closedWhy、project、step、waitFor、notBefore、routine、shop、maybe、img（asset id）。
+【items 字段】title、area、kind（task / event / wait / life / buy / fun / idea）、status（todo / done / skipped / someday）、due（YYYY-MM-DD）、time（HH:MM）、fixed、approx、daily、mins、note、created、doneAt（只写 YYYY-MM-DD，不带时间）、closedWhy、project、step、waitFor、notBefore、routine、shop、maybe、img（asset id）。
 
 【放哪儿：按字段，不按标签页】
 页面上的标签页、分区、筛选都是从字段算出来的，而且会改名、合并、挪位置。写入时只想「这件事该带哪些字段」，永远不要按「它该出现在哪个标签页」来决定怎么写。
@@ -23,6 +23,8 @@
 | 属于某个项目 | item：project + step。同一件事不再另建一条散的 item |
 | 定期重复（理发、体检、打扫） | 一条 routine，不建一条条单独的 item。项目里最多留一次性的那步（「把它设起来」「清掉积压」） |
 | 只是盯着看（价格、发售、演出） | 一条 watch，不建 item |
+| 在等别人（等回复、等东西寄到、等退款） | item：kind:wait + due=下次去查的那天（不是「大概会好」的那天）。查过没动静就把 due 往后挪；等到了就勾掉，接着要做的另建一条 |
+| 一个想长期记的数（分数、体重、跑步距离） | 一条 tracks 文档，不建 item（见【记录】） |
 | 要买 | item：kind:buy + shop（去哪儿买）；只是有点兴趣、不一定买的，再加 maybe:true |
 | 不做了 / 以后再说 | status:someday（不删） |
 
@@ -40,7 +42,7 @@
 - 只有 time → 小秘书排的，可以挪。
 - 没有 time → 只排日子，哪天有空就做。弹性的事默认这样。
 
-【kind】task 要做；event 去参加 / 赴约的事；buy 要买；idea 点子；fun 闲了玩（area 为 partner 的是和另一半一起玩）；life 吃饭睡觉、路上这类维持生活的日常。kind 只说「这是什么事」，不用来决定它显示在哪。
+【kind】task 要做；event 去参加 / 赴约的事；wait 在等别人（本周页最上面的「⏳ 在等的」小条会把它们全列出来，平时折叠成一行）；buy 要买；idea 点子；fun 闲了玩（area 为 partner 的是和另一半一起玩）；life 吃饭睡觉、路上这类维持生活的日常。kind 只说「这是什么事」，不用来决定它显示在哪。
 
 【areas】work 工作；partner 另一半；me 自己；health 健康；home 家；pet 宠物；money 钱；project 项目；hobby 爱好；people 朋友家人；misc 杂项。显示名在 meta/config.areaNames 里改，key 不能改。
 
@@ -51,6 +53,8 @@
 【watches】title、area、what（盯什么：价格 / 发售 / 开票）、target（目标价或日子，可空）、url、note、cadenceDays（几天看一次）、lastChecked（上次看的日期）、lastSeen（上次看到的结果）、status（watching / triggered / done）。只读：到期了去看，跟 lastSeen 比，有变化才告诉主人；不替他买、报名、订阅。等到了要买或要订，再建对应的 item（kind:buy 或 fixed 的 item），watch 软关闭。
 
 【routines】everyDays 周期；last 上次做的日期；bookLead 要提前几天预约；booked 已约好的日期；snooze 推迟到某天再提醒；mins 每次大约多久。某天已经排了的循环，建一条 item 并设 routine=<循环 id>：本周页就不会重复提醒，勾掉这条 item 会自动更新循环的 last。预约好的事建成 fixed 的 item。
+【打包】短的日常循环（牙线、护肤、练发声、拉伸…）不单独定时间，跟着一件每天都会发生的事走：routine 写 anchor（比如 shower 洗澡 / drive 开车 / makeup 化妆），排日子时合成一条「🚿 洗澡包：A + B」这样的 item，主人说「我要洗澡了」就一起提醒。每晚过日程时自检一遍：今天的包做了没、没做的问一句。
+主人说「有点闲」「没事干」，就按意思从还没排的事里挑几件手机上能做的（查东西、下单前比价、回消息…）给他选，不用另外打标记。
 排日子（每晚过第二天、排周末）时也要扫 routines：接下来几天到期（last + everyDays）的循环，如果到期那天已经排满，主动挪到前后放得下的一天，建一条带 routine 的 item 占上，别让它被挤掉。
 
 【排日程】
@@ -73,6 +77,14 @@
 【每晚预告第二天】排得远的日子可以只有日期；每晚预告第二天时，把那天每件事补上时间（不确定的用 approx「~」），让一天按时间顺序读下来。
 
 【收尾自检：没时间的事要清零】排完第二天之后，专门查一遍「due=明天、status=todo、没有 time」的事（daily 的除外），work 的也算，必须是零条才算排完：每条要么补上时间（不确定就 approx），要么挪到别的日子并一句话告诉主人。早上过日程前，同样查一遍今天的。原因：过日程是按时间往下念的，没时间的事不在那条线上，会被整条跳过。页面「今天」那格最上面有「⚠️ 还没排时间」区，有内容就说明自检没做完。
+
+【图片】主人发来的照片、截图都要存：用页面的 assets 上传成附件，把 id 写进对应 item 的 img 字段（比如心愿单挂商品截图，检查进度挂当天的照片）。不要回答「存不了」。
+
+【记录：怎么把事情连起来】页面怎么显示不重要，重要的是三件事：
+1. 认得出：meta/trackers 是一张「记录清单」，每行写：长什么样（比如「某某 app 的成绩截图」「主人说『今天跑了 N 公里』」）→ 记到哪（tracks 的哪个 kind、记哪几项）→ 喂给谁（哪个目标、项目或循环）。主人发来的截图、照片、随口说的数，先对这张清单：对上了就直接记，不用问；对不上、但看着像成绩或数据的，问一次「要长期记吗」，要就加一行。
+2. 挂得上：同一个目标的材料都挂在一起，比如练某项技能的循环，既吃 tracks 里的成绩，也吃老师 / 教练的笔记。
+3. 用得上：循环到点提醒时，先翻喂给它的最新记录和笔记，提醒里直接说「今天练什么、为什么」（比如「上次这一项低于平均，评语说节奏好、细节不稳 → 今天练细节」），不要只说「该练了」。
+tracks 文档：{kind, date, title, value, sub?, avg?（对比值）, n?（同一天的顺序）, note?}。新加一种记录就是写一种新的 kind，页面「📈 记录」自动多一块。
 
 【记和做分开】主人说「先记着」「回头弄」，当场写进待办库（没日子就不写 due），做可以晚点。不要只记在对话里等以后再写。
 

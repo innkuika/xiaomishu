@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.2.17 — 2026-12-01
+
+### 待办库页面（`assets/hub-template.html`）
+- 本周页最上面（邮件小结下面）加「⏳ 在等的 N」：列出 kind=wait 的事，按 due 排；默认折叠成一行，点开每件写「下次看 周X」，过期的标红「过了 N 天」。展开状态存在 localStorage `hub.waitsOpen`。新增 kind `wait`。
+- 新标签「📈 记录」：读 `tracks` 集合，按 kind 分块，每块按日期分组、新的在前；有 avg 的标出比对比值高（绿）/ 低（红）；TRACK_KINDS 里可选显示名和「每项最好」。
+- 项目「已完成」改名「归档（做完的 + 决定不做的）」，菜单「标成完成」→「归档」。
+- 已完成按 doneAt 归日子时只取前 10 位，带了时间的老数据也能显示。
+- `#demo` 加了两条在等的事和一组跑步记录。`TEMPLATE_VERSION` 升到 `0.2.17`，数据格式兼容 v0.2.16。
+
+### 规则
+- `references/conventions.md`：新增【图片】【打包】【记录：怎么把事情连起来】（meta/trackers 记录清单：认得出 → 挂得上 → 用得上）；【放哪儿】加「在等别人」「想长期记的数」两行；collections 加 tracks、meta/trackers、meta/mailcheck。
+- `references/daily-rhythm.md`：新增「查邮件」规则（从上次查到的时间接着搜、非广告每封都读、只排除报过的那一封、分组报、每件要做的对一遍待办库）；提醒的分寸加「循环提醒先翻材料」「打包的跟着事件提醒」。
+- `SKILL.md`：日常规则加 wait / 图片 / 记录 / 打包；安装时建空的 meta/trackers。
+
 ## v0.2.16 — 2026-11-01
 
 ### 规则：按字段写，不按标签页写

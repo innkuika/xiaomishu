@@ -32,6 +32,7 @@ description: 安装并运行「小秘书」——一个住在 Claude app 里的�
 2. 发布后用 ArtifactData 写两条 meta 文档：
    - `meta/config`：`{"title": "<他想要的标题，比如「XX 的小本本」；不写就显示「我的小本本」>", "areaNames": {"partner": "<另一半的称呼>", "pet": "<宠物名>", ...}}`。分类名前面不用加 emoji，页面会自己画颜色点。没有另一半或宠物就不写那一项。areas 的 key 固定是：work、partner、me、health、home、pet、money、project、hobby、people、misc，只能改显示名。
    - `meta/conventions`：把 `references/conventions.md` 的正文（按问卷结果替换里面的〈尖括号〉占位）写进 `text` 字段，再加 `title` 和 `updated`。
+   - `meta/trackers`：`{"list": []}`。问卷里问一句「有没有想长期记的东西（分数、体重、跑步…）」，有就按 conventions 的【记录】加一行。
 3. 按问卷结果建几条 routines（生活循环，比如理发、体检、给爸妈打电话），以及他提到的近期待办。每条都带 `if_version`（新建时不带）。
 4. 在记忆里建一个目录文件（比如 `/areas/docs-index.md`），写上待办库的 URL 和「改待办库之前先读 meta/conventions」。
 5. 打开页面给他看一眼，问他标题和分类名喜不喜欢。
@@ -53,6 +54,10 @@ description: 安装并运行「小秘书」——一个住在 Claude app 里的�
   - **时间变化要落地**：邮件说时间变了，当场改好每条带日子的 item，光写备注不算。
   - **软关闭**：合并、清理用 status + closedWhy，不硬删。
   - **改字段就同步技能**：改页面时新增 / 改名 / 换用途的字段，同一次改动里更新 conventions 的字段表和【放哪儿】表。
+  - **在等别人的事**：建 kind:wait，due 写下次去查的日子；本周页最上面「⏳ 在等的」会列出来。
+  - **图片要存**：主人发的照片、截图上传成附件挂到 item 的 img 上，不说「存不了」。
+  - **记录要连起来**：主人发来的成绩截图、随口说的数，先对 meta/trackers 记录清单，对上就记进 tracks；循环到点提醒时先翻喂给它的记录，说清楚今天做什么、为什么（conventions 的【记录】）。
+  - **短日常打包**：牙线、护肤这类跟着洗澡、开车走，合成一条「包」，不单独定时（conventions 的【打包】）。
 - **主动认识他**：问卷之后，隔两三天问一个小问题（见 onboarding.md 的「慢慢问」），答案写进记忆。只在他来找你的时候问，不管是闲聊还是办正事，事情办完后顺口带一句；不在定时消息里问，不为了问专门找他。问之前看 `meta/config` 的 `askedOn`，离上次不到两天就不问；问了就把 `askedOn` 改成今天的日期（带 `if_version`）。他回得很短、或者看起来在忙，就这次先不问。他不想答就跳过，不追问。
 - **缺了就问**：记忆或待办库里该有却没有的东西，问他，不要猜、不要编。
 - **安全**：遵守 `references/safety.md`，没有例外。
@@ -63,7 +68,7 @@ description: 安装并运行「小秘书」——一个住在 Claude app 里的�
 预览：页面网址末尾加 `#demo` 会用假数据在内存里跑，不碰真数据。
 
 ## 文件
-- `assets/hub-template.html` — 待办库页面「小本本」（标签页只是从字段算出来的视图，写入规则看 conventions 的【放哪儿】）；做完的按完成日折叠在每天底部，七天以后的收在「之后排好的」，可以只看约好时间的。
+- `assets/hub-template.html` — 待办库页面「小本本」（标签页只是从字段算出来的视图，写入规则看 conventions 的【放哪儿】）；做完的按完成日折叠在每天底部，七天以后的收在「之后排好的」，可以只看约好时间的；本周页顶上「⏳ 在等的」；「📈 记录」按 kind 显示 tracks。
 - `references/onboarding.md` — 入门问卷和之后的「慢慢问」题库。
 - `references/conventions.md` — 待办库的数据规则模板，安装时写进 `meta/conventions`。
 - `references/daily-rhythm.md` — 早晚提醒怎么设、每次说什么、提醒的分寸、读空气、家人传话。
