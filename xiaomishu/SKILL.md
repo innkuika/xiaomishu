@@ -30,7 +30,7 @@ description: 安装并运行「小秘书」——一个住在 Claude app 里的�
 ### 2. 发布待办库
 1. 把 `assets/hub-template.html` 原样发布成一个新的 Artifact（不要改代码，标题和分类名都从 meta/config 读）。声明的 capabilities：`{"db": {}, "user": {}, "assets": {}}`。图标用 `checklist`。
 2. 发布后用 ArtifactData 写两条 meta 文档：
-   - `meta/config`：`{"title": "<他想要的标题，比如「XX 的小本本」；不写就显示「我的小本本」>", "areaNames": {"partner": "<另一半的称呼>", "pet": "<宠物名>", ...}}`。分类名前面不用加 emoji，页面会自己画颜色点。没有另一半或宠物就不写那一项。areas 的 key 固定是：work、partner、me、health、home、pet、money、project、hobby、people、misc，只能改显示名。
+   - `meta/config`：`{"title": "<他想要的标题，比如「XX 的小本本」；不写就显示「我的小本本」>", "areaNames": {"partner": "<另一半的称呼>", "pet": "<宠物名>", ...}}`。分类名前面不用加 emoji，页面会自己画颜色点。没有另一半或宠物就不写那一项。areas 的 key 固定是：work、partner、me、health、home、pet、money、project、hobby、people、misc，只能改显示名。可选：`currency`（小金库的货币符号，默认 `$`）、`jinkuNote`（小金库底部那句规则）、`trackKinds`（记录卡的显示名和方式，见 conventions 的【记录】）。
    - `meta/conventions`：把 `references/conventions.md` 的正文（按问卷结果替换里面的〈尖括号〉占位）写进 `text` 字段，再加 `title` 和 `updated`。
    - `meta/trackers`：`{"list": []}`。问卷里问一句「有没有想长期记的东西（分数、体重、跑步…）」，有就按 conventions 的【记录】加一行。
 3. 按问卷结果建几条 routines（生活循环，比如理发、体检、给爸妈打电话），以及他提到的近期待办。每条都带 `if_version`（新建时不带）。
@@ -57,6 +57,7 @@ description: 安装并运行「小秘书」——一个住在 Claude app 里的�
   - **在等别人的事**：建 kind:wait，due 写下次去查的日子；本周页最上面「⏳ 在等的」会列出来。
   - **图片要存**：主人发的照片、截图上传成附件挂到 item 的 img 上，不说「存不了」。
   - **记录要连起来**：主人发来的成绩截图、随口说的数，先对 meta/trackers 记录清单，对上就记进 tracks；循环到点提醒时先翻喂给它的记录，说清楚今天做什么、为什么（conventions 的【记录】）。
+  - **想要的、零花账**：种草的东西写进 wishes（不建 item），个人零花的收入 / 开销写进 ledger；页面「小金库」显示余额、想要的和每月账（conventions 的【小金库】）。
   - **短日常打包**：牙线、护肤这类跟着洗澡、开车走，合成一条「包」，不单独定时（conventions 的【打包】）。
 - **主动认识他**：问卷之后，隔两三天问一个小问题（见 onboarding.md 的「慢慢问」），答案写进记忆。只在他来找你的时候问，不管是闲聊还是办正事，事情办完后顺口带一句；不在定时消息里问，不为了问专门找他。问之前看 `meta/config` 的 `askedOn`，离上次不到两天就不问；问了就把 `askedOn` 改成今天的日期（带 `if_version`）。他回得很短、或者看起来在忙，就这次先不问。他不想答就跳过，不追问。
 - **缺了就问**：记忆或待办库里该有却没有的东西，问他，不要猜、不要编。

@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.2.18 — 2026-12-03
+
+### 待办库页面（`assets/hub-template.html`）
+- 新样子：去掉标题行和标签上面的 i / 找 / 记一件 按钮（标题还在，只给读屏用）；标签条只横着滑；原来的颜色和圆角不变，标题、日期、数字改用 Noto Serif SC，卡片去掉阴影。
+- 本周每行对齐成一格：勾选框 | 圆点 | 时间（定宽一列）| 标题；没时间的也留出那一列，「还没排时间」区不留空列。
+- 新标签「小金库」：读 `ledger`（收入 / 开销 / pending 待定）和 `wishes`（想要的），顶上是余额，下面是心愿卡片和每月账；点图看大图。`where:"japan"` / `"japan?"` 的心愿在「要买的」下面「心愿单里在日本买的」再列一遍，点了跳到那张卡。`meta/config` 可选 `currency`、`jinkuNote`。
+- 「记录」改成每种 kind 一张可折叠的卡，头上一行写条数和最近一次（太长就截断）；展开状态存在 localStorage `hub.trkOpen`。内置 `meal`「吃了什么」（按天分组、按早午晚排）和 `skin`「皮肤」（照片网格）；常见英文 kind 有中文名，其余原样显示；`meta/config.trackKinds` 可以加 / 改。
+- 一条可以挂好几张图（img、img2…）；重画时复用已加载的图片节点（data-key），新图加载完再淡入，不闪。没图的心愿 / 账目显示名字开头的淡色方块，不用 emoji。
+- 「📈 记录」标签改名「记录」。`#demo` 加了吃了什么、皮肤、小金库的假数据。`TEMPLATE_VERSION` 升到 `0.2.18`，数据格式兼容 v0.2.17。
+
+### 规则
+- `references/conventions.md`：collections 加 ledger、wishes；【放哪儿】加「想要的」「零花账」两行；【记录】写清 tracks 字段（venue、img）、内置 kind 和 trackKinds；新增【小金库】。
+- `SKILL.md`：日常规则加小金库；meta/config 列出可选的 currency、jinkuNote、trackKinds。
+
 ## v0.2.17 — 2026-12-01
 
 ### 待办库页面（`assets/hub-template.html`）

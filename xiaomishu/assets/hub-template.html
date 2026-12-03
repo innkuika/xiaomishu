@@ -1,10 +1,11 @@
 <title>我的小本本</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <style>
-/* Layout: one calm column like a weekly planner refill. Each day is a page row: a rounded date stamp on the left, the day's lines on the right.
-   Today's page has a faint dot grid. Blue ink on white paper; vermilion only for things fixed or overdue, like a hanko. */
+/* Strategy: a daily life notebook, read on the phone many times a day. Quiet, crisp, reliable, a little like a paper planner; never cute or sugary.
+   Layout: one column of day pages on pale sky paper. Blue-black ink for text, cobalt for what you act on, one restrained vermilion for fixed / overdue.
+   Type: Noto Serif SC for the notebook's voice (headings, dates, numerals); Noto Sans SC for reading lines. */
 :root{
   --bg:#EEF3F9;        /* pale sky paper behind the pages */
   --paper:#FFFFFF;
@@ -22,21 +23,22 @@
   --ok:#2E7A63; --ok-soft:#E1F1EB;
   --dot:#DCE5F1;       /* dot grid */
   --tape:#BFD3EE;      /* washi tape */
-  --shadow:0 1px 0 rgba(31,43,61,.04), 0 2px 8px rgba(44,91,166,.06);
+  --shadow:none;
   --a-work:#3A5F98; --a-partner:#B0683A; --a-me:#C2577E; --a-health:#3E8468; --a-home:#8C6E46; --a-pet:#9A5F96; --a-money:#7A7A34; --a-project:#2B8094; --a-hobby:#6E5BA6; --a-people:#C0583A; --a-misc:#6F7480;
-  --round:"Zen Maru Gothic","PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
-  --body:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --round:"Noto Serif SC","Songti SC","STSong",serif;
+  --serif:"Noto Serif SC","Songti SC","STSong",serif;
+  --body:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0F1621; --paper:#172130; --paper-2:#1C2838; --ink:#E3E9F2; --muted:#9AA8BC; --faint:#6C7A8F; --line:#28354A; --rule:#223045;
   --accent:#8FB3EC; --accent-2:#6E97D8; --accent-soft:#1E3150; --seal:#F0957C; --seal-soft:#3A2220; --ok:#7FCDB2; --ok-soft:#173329;
-  --dot:#223149; --tape:#2C4568; --shadow:0 1px 0 rgba(0,0,0,.2);
+  --dot:#223149; --tape:#2C4568; --shadow:none;
   --a-work:#8FB0E6; --a-partner:#E2A47A; --a-me:#EE9DBC; --a-health:#82CDAE; --a-home:#D1B184; --a-pet:#D7A2D3; --a-money:#C9C980; --a-project:#7BCBDB; --a-hobby:#B6A6E8; --a-people:#F0A086; --a-misc:#B2B8C4;
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0F1621; --paper:#172130; --paper-2:#1C2838; --ink:#E3E9F2; --muted:#9AA8BC; --faint:#6C7A8F; --line:#28354A; --rule:#223045;
   --accent:#8FB3EC; --accent-2:#6E97D8; --accent-soft:#1E3150; --seal:#F0957C; --seal-soft:#3A2220; --ok:#7FCDB2; --ok-soft:#173329;
-  --dot:#223149; --tape:#2C4568; --shadow:0 1px 0 rgba(0,0,0,.2);
+  --dot:#223149; --tape:#2C4568; --shadow:none;
   --a-work:#8FB0E6; --a-partner:#E2A47A; --a-me:#EE9DBC; --a-health:#82CDAE; --a-home:#D1B184; --a-pet:#D7A2D3; --a-money:#C9C980; --a-project:#7BCBDB; --a-hobby:#B6A6E8; --a-people:#F0A086; --a-misc:#B2B8C4;
   color-scheme:dark}
 
@@ -212,6 +214,9 @@ button.chip.go:active{transform:scale(.97)}
 .lockTxt{font-size:11.5px;color:var(--faint)}
 .thumb{display:block;max-width:220px;max-height:160px;margin-top:6px;border-radius:10px;border:1px solid var(--line);object-fit:cover;cursor:zoom-in}
 .thumb.big{max-width:100%;max-height:none;cursor:zoom-out}
+.thumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}
+.thumbs .thumb{max-width:min(150px,45%);max-height:120px}
+.thumbs .thumb.big{max-width:100%;max-height:none}
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
 
 /* routine lines inside a day */
@@ -220,6 +225,9 @@ button.chip.go:active{transform:scale(.97)}
 .rline.book{background:var(--accent-soft);border:0;border-radius:12px;padding:8px 10px;margin-top:6px}
 .rline .rt{font-weight:500}
 .rline .acts{margin-left:auto;display:flex;gap:6px}
+.rline:not(.book){flex-wrap:nowrap}
+.rline:not(.book) .rt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rline:not(.book) .acts{flex:none}
 .bookline input{font-size:16px;padding:3px 6px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
 
 /* ── editor ── */
@@ -272,10 +280,11 @@ ul.mailList{list-style:none;margin:0;padding:0;display:flex;flex-direction:colum
 .waits[data-open="1"] .mailhd .car{transform:rotate(90deg)}
 .waits .wnext{flex:none;font-size:12px;color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums;margin-left:auto}
 .waits .wnext.late{color:var(--seal)}
-/* 📈 记录：tracks 集合按 kind 分区；每区按日期分组，一行一条：名字 · 数值 · 和对比值比 */
+/* 📈 记录：tracks 集合按 kind 分区；每区按日期分组，一行一条：名字 · 数值 · 和平均比 */
 .trk .tg{display:flex;align-items:baseline;gap:8px;padding:10px 0 2px;border-top:1px dashed var(--rule);font-size:13px}
 .trk .tg:first-of-type{border-top:0;padding-top:2px}
 .trk .tg .gd{font-family:var(--round);font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.trk .tg .gv{color:var(--faint);font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .trk .tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 12px;align-items:baseline;padding:5px 0}
 .trk .tr .tt{min-width:0;overflow-wrap:anywhere}
 .trk .tr .ts{font-size:12px;color:var(--faint);margin-left:6px}
@@ -398,37 +407,234 @@ li.ticking .t{color:var(--faint);text-decoration:line-through;text-decoration-co
 .thumb{max-width:min(220px,100%);height:auto}
 .thumb.big{width:auto;height:auto}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* ── restyle 12/1：安静的手帐纸页，去掉圆胖卡片、阴影和装饰 ── */
+body{font-size:15px;line-height:1.65;letter-spacing:.01em}
+.wrap{gap:18px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:30px 80px}
+header{padding-bottom:2px}
+h1{font-family:var(--serif);font-weight:600;font-size:25px;letter-spacing:.1em;padding-inline:0}
+h1::before{content:none}
+.toolsBtn,.infoBtn{background:transparent;border-color:var(--line);color:var(--muted)}
+.infoBtn{font-family:var(--serif);font-weight:600}
+.toolsBtn:hover,.infoBtn:hover{color:var(--accent);border-color:var(--accent-2)}
+/* tabs: words on the page edge, the chosen one underlined in ink */
+.tabs{border-bottom:1px solid var(--line);margin-bottom:0;gap:4px}
+.tabs button{border:0;border-radius:0;padding:8px 10px 10px;margin-bottom:0;font-size:14.5px;color:var(--muted);letter-spacing:.04em}
+.tabs button[aria-selected="true"]{color:var(--ink);font-weight:500}
+.tabInk{background:transparent;border:0;border-radius:0}
+.tabInk::after{left:10px;right:10px;bottom:-1px;height:2px;background:var(--accent);border-radius:0}
+/* tab 条只横着滑：不纵向滚动、不回弹，下划线画在条内，不撑出纵向溢出 */
+.tabs{overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;touch-action:pan-x;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none;width:0;height:0}
+.tabInk::after{bottom:0}
+
+/* 12/1：去掉标题行；三个功能变成 tab 条最右边固定的小图标 */
+.srOnly{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0}
+.wrap{padding-block:14px 80px}
+.tabRow{display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid var(--line);min-width:0}
+.tabRow .tabs{flex:1 1 auto;min-width:0;border-bottom:0;
+  -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent)}
+.tabRow .hdrBtns{flex:none;display:flex;gap:0;align-items:center;padding-bottom:3px}
+.tabRow .toolsBtn,.tabRow .infoBtn{width:36px;height:36px;padding:0;border:0;background:transparent;border-radius:999px;justify-content:center;color:var(--muted)}
+.tabRow .toolsBtn .lbl{display:none}
+.tabRow .toolsBtn svg{width:17px;height:17px}
+.tabRow .infoBtn{font-size:15px}
+.tabRow .toolsBtn[aria-expanded="true"],.tabRow .infoBtn[aria-expanded="true"]{background:var(--accent-soft);color:var(--accent)}
+
+/* 对齐：一行待办 = 勾选框 | 圆点 | 时间（定宽一列）| 标题；小元素都对齐标题第一行的中线 */
+:root{--lh:24px;--tmw:54px}
+li.item{align-items:start}
+li.item .t{line-height:var(--lh)}
+li.item > .chk{margin-top:calc((var(--lh) - 18px) / 2)}
+li.item > .pen{margin-top:calc((var(--lh) - 32px) / 2);margin-bottom:0}
+.body.g > .t{display:grid;grid-template-columns:5px var(--tmw) minmax(0,1fr);align-items:start;column-gap:8px;min-width:0}
+.body.g .adot{margin:calc((var(--lh) - 5px) / 2) 0 0;vertical-align:0}
+.body.g .tm{margin:0;justify-self:start;line-height:var(--lh);font-variant-numeric:tabular-nums;white-space:nowrap}
+.body.g .tm.fixed{line-height:calc(var(--lh) - 6px);margin-top:2px}
+.body.g .tx{min-width:0;overflow-wrap:anywhere}
+.body.g > .meta,.body.g > .note,.body.g > .thumbs,.body.g > .thumb{margin-left:calc(5px + 8px + var(--tmw) + 8px)}
+.body.g > .note{max-width:calc(100% - 5px - 16px - var(--tmw))}
+/* 「还没排时间」里本来就没有时间，不留空列 */
+.untimed .body.g > .t{grid-template-columns:5px minmax(0,1fr)}
+.untimed .body.g .tm0{display:none}
+.untimed .body.g > .meta,.untimed .body.g > .note,.untimed .body.g > .thumbs,.untimed .body.g > .thumb{margin-left:13px}
+/* 卡片头：日期、星期、今天、做完/总数 同一条基线 */
+.dayhead{align-items:baseline}
+.dayhead .rel,.dayhead .away{align-self:center}
+/* 邮件小结 / 在等的：左右边距和卡片一致 */
+.mail{padding-inline:16px}
+.mailhd{align-items:center;min-height:24px}
+/* 记录：分数、差值各占定宽一列，右对齐 */
+.trk .tr{grid-template-columns:minmax(0,1fr) 4.4em 4.6em}
+
+/* 记录：每种记录一张栏目卡，像项目那样点开 */
+.trkCard{padding:0;gap:0}
+.trkHead{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:baseline;column-gap:8px;padding:14px 16px;color:var(--ink)}
+.trkHead::-webkit-details-marker{display:none}
+.trkHead .th{font-family:var(--serif);font-weight:600;font-size:16px;letter-spacing:.06em}
+.trkHead .count{font-size:13px;color:var(--faint)}
+.trkHead .tl2{justify-self:stretch;text-align:right;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:100%}
+.trkHead .th{white-space:nowrap;min-width:0}
+.trkHead .tl2 .lv{white-space:nowrap}
+/* 吃了什么：按天分组，一顿一行：哪一顿 · 在哪，下面是吃了什么、备注、照片 */
+.trk .mr{padding:6px 0;min-width:0}
+.trk .mr .ml{font-size:12px;color:var(--faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trk .mr .mt2{font-size:14px;line-height:1.6;overflow-wrap:anywhere;word-break:break-word}
+.trk .mr .tn{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.trk .mr .thumb{max-width:min(160px,60%);max-height:120px}
+.trk .mr .thumbs .thumb{max-width:min(120px,45%)}
+.trkHead .lv{margin-left:8px;color:var(--ink)}
+.trkHead .lv b{font-family:var(--serif);color:var(--accent);margin-left:4px}
+.trkHead .car{width:9px;height:9px;color:var(--faint);transition:transform .18s ease;align-self:center}
+.trkCard[open] > .trkHead .car{transform:rotate(90deg)}
+.trkCard[open] > .trkHead{border-bottom:1px solid var(--rule)}
+.trkBody{padding:6px 16px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.trkMore{margin-top:6px}
+.trkMore > summary.pgh{font-size:13px;color:var(--accent);font-family:var(--body);font-weight:500;letter-spacing:.02em}
+.skinGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin:6px 0 8px}
+.skinGrid figure{margin:0;display:flex;flex-direction:column;gap:3px;min-width:0}
+.skinGrid .thumb{margin:0;width:100%;max-width:100%;aspect-ratio:3/4;height:auto;max-height:none;object-fit:cover}
+.skinGrid .thumb.big{aspect-ratio:auto;object-fit:contain}
+.skinGrid figure:has(.thumb.big){grid-column:1 / -1}
+.skinGrid figcaption{font-size:11.5px;color:var(--faint);text-align:center;font-variant-numeric:tabular-nums}
+.skr{padding:8px 0 4px;border-top:1px dotted var(--line)}
+.skr:first-of-type{border-top:0}
+.skr .tg{border-top:0;padding:0 0 2px}
+.skr .tn{font-size:13px;color:var(--ink);line-height:1.65}
+/* 窄屏（约 380px）：按钮紧凑 */
+.titleRow{flex-wrap:nowrap;min-width:0}
+h1{white-space:nowrap;min-width:0;overflow:hidden;text-overflow:clip;font-size:clamp(19px,5.6vw,25px)}
+@media (max-width:420px){h1{letter-spacing:.05em}.hdrBtns{gap:6px}.toolsBtn,.infoBtn{width:30px;height:30px;padding:0}}
+
+/* pages: flat paper with a hairline edge */
+.box,.day,.area,.ptile,.mail{box-shadow:none;border-color:var(--line)}
+.box,.day{padding:14px 16px}
+.box h2{font-family:var(--serif);font-weight:600;font-size:16px;letter-spacing:.06em}
+.box h2 .count,.pgh .count,.mailhd .count,.untimed .uh .count{font-family:var(--body);font-weight:400}
+.day.today{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.dayhead{padding-bottom:6px;margin-bottom:2px;border-bottom:1px solid var(--rule);gap:10px}
+.dayhead .dd{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.02em}
+.day.today .dayhead .dd{color:var(--accent)}
+.dayhead .rel{background:transparent;border:1px solid var(--accent-2);color:var(--accent);line-height:1.6;padding:0 6px}
+.day.today .dayhead .rel{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+
+.load{font-family:var(--serif);font-weight:500}
+.box.oweBox{background:var(--paper);border-color:color-mix(in srgb,var(--seal) 40%,var(--line))}
+.box.oweBox h2{color:var(--seal)}
+li.item{border-top:1px dotted var(--line);padding:10px 0}
+.rline,.fold,.mailList li,.trk .tg,.stk .sec,ul.doneList li.item:first-child{border-top-style:dotted;border-top-color:var(--line)}
+/* checkbox: a small square drawn in ink */
+.chk{width:18px;height:18px;border:1.5px solid var(--muted);margin-top:3px;background:transparent}
+.chk::after{left:5px;top:1.5px}
+.chk:hover{border-color:var(--accent);background:var(--accent-soft)}
+li.done .chk,li.ticking .chk{background:var(--accent);border-color:var(--accent)}
+.tm{font-family:var(--serif);font-weight:600;font-size:14px;color:var(--ink)}
+.tm.approx{color:var(--muted);font-weight:500}
+.tm.fixed{border-width:1px;font-weight:700}
+.adot{width:5px;height:5px;margin-right:8px;vertical-align:3px}
+
+.chip{background:transparent;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));line-height:1.6}
+button.chip.go:hover{background:var(--accent-soft)}
+.btn{background:var(--paper)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+
+.ufRow .btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.field,.capture input,.editor input,.editor select,.editor textarea,.bookline input{background:var(--paper)}
+.untimed{border-width:1px;background:transparent}
+.rline .ric{color:var(--accent);font-weight:400}
+
+.foldDone .fk{width:18px;height:18px}
+.foldDone b{font-family:var(--serif)}
+.mail{background:var(--paper)}
+.mailhd{font-weight:500;letter-spacing:.06em;color:var(--ink)}
+
+.day .note{background:var(--paper-2);border-left:0}
+
+
+
+.pgh{font-family:var(--serif);font-weight:600;letter-spacing:.08em;color:var(--ink)}
+.ptile{padding:14px}
+.ptile:hover,.area:hover{border-color:var(--accent-2)}
+.ptile .pn{font-weight:500}
+.bar{height:4px;background:var(--rule)}
+
+.ptile .bar{height:3px}
+.pct{font-family:var(--serif)}
+.area h3{font-family:var(--serif);font-weight:600}
+.area .nums b{font-family:var(--serif);font-weight:600}
+
+li.item.cur{box-shadow:none;background:var(--accent-soft)}
+.trk .tr .tv{font-family:var(--serif);font-weight:700;color:var(--ink)}
+.trk .tg .gd{font-family:var(--serif)}
+.trk .best span{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.trk .best b{color:var(--accent)}
+
+@media (max-width:420px){h1{font-size:23px}.toolsBtn{width:32px;height:32px}.infoBtn{width:32px;height:32px}.tabs button{padding-inline:9px}}
+
+/* 💰 小金库：余额 → 想要的（两列卡片）→ 每月账 */
+.jkTop{display:flex;flex-direction:column;gap:4px;padding:6px 2px 2px}
+.jkEy{font-size:12px;letter-spacing:.12em;color:var(--muted)}
+.jkBal{font-family:var(--serif);font-weight:700;font-size:48px;line-height:1.05;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:var(--accent)}
+.jkBal small{font-size:24px;margin-right:2px;font-weight:600}
+.jkSub{font-size:13px;color:var(--muted)}
+.jkH{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:4px 2px 0;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.jkH h2{margin:0;font-family:var(--serif);font-weight:600;font-size:18px;letter-spacing:.06em}
+.jkH .count,.jkH .ms{font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums}
+.wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.wcard .wimg{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--accent-soft);cursor:zoom-in;border:0;border-radius:0;margin:0;max-width:none;max-height:none}
+.wcard .wph{width:100%;aspect-ratio:1/1;background:var(--paper-2)}
+.wbody{padding:8px 12px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.wbody .wt{font-weight:500;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.wbody .wp{font-size:13px;color:var(--accent);font-variant-numeric:tabular-nums}
+.wbody .wn{font-size:12px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.wbody a{font-size:12.5px;color:var(--accent);text-decoration:none;margin-top:2px}
+.jkList{display:flex;flex-direction:column;gap:8px}
+.jkRow{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:10px 14px 10px 10px;min-width:0}
+.jkRow.in{grid-template-columns:minmax(0,1fr) auto;background:var(--accent-soft);border-color:transparent;padding:10px 14px}
+.jkRow .jth{width:56px;height:56px;border-radius:12px;object-fit:cover;display:block;background:var(--paper-2);cursor:zoom-in;margin:0;border:0;max-width:none;max-height:none}
+.jkRow .jph{width:56px;height:56px;border-radius:12px;background:var(--paper-2)}
+.jkRow .jm{min-width:0}
+.jkRow .jt{font-weight:500;overflow-wrap:anywhere;line-height:1.45}
+.jkRow .jd{font-size:12px;color:var(--muted)}
+.jkRow .ja{font-family:var(--serif);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.jkRow.in .ja{color:var(--ok)}
+.jkRow.pend{opacity:.62}
+.jkRow.pend .ja{color:var(--muted);font-weight:500;font-size:14px}
+.jkRule{font-size:12px;color:var(--faint);padding:0 2px}
+.viewer{position:fixed;inset:0;z-index:60;background:rgba(10,14,22,.88);display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
+.viewer img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px}
+@media (max-width:420px){.jkBal{font-size:42px}.wgrid{gap:8px}}
+/* 12/2 图片不闪：重画时复用已加载的 <img>（data-key），新图先占好位置、加载完淡入，不改布局 */
+img[data-key]{transition:opacity .22s ease}
+img[data-key]:not(.ld){opacity:0}
+@media (prefers-reduced-motion:reduce){img[data-key]{transition:none}}
+/* 没图的「想要的」：同样的方块、淡底色，中间排名字开头，像杂志封面 */
+.wcard .wph{display:grid;place-items:center;padding:12px;background:color-mix(in srgb,var(--c,var(--accent)) 11%,var(--paper));color:color-mix(in srgb,var(--c,var(--accent)) 80%,var(--ink));user-select:none}
+.wcard .wph span{font-family:var(--serif);font-weight:600;font-size:clamp(22px,7vw,30px);letter-spacing:.08em;line-height:1.2;text-align:center;overflow-wrap:anywhere;max-width:100%}
+.jkRow .jph{display:grid;place-items:center;background:color-mix(in srgb,var(--c,var(--accent)) 11%,var(--paper));color:color-mix(in srgb,var(--c,var(--accent)) 80%,var(--ink))}
+.jkRow .jph span{font-family:var(--serif);font-weight:600;font-size:13px;letter-spacing:.04em;text-align:center;line-height:1.2;padding:4px;overflow-wrap:anywhere}
+/* 12/2 在哪买的小签：和「要买」那种小签一个样子 */
+.wtag{align-self:flex-start;display:inline-block;font-size:11.5px;color:var(--muted);background:var(--paper-2);border:1px solid var(--line);border-radius:6px;padding:0 6px;line-height:1.6;white-space:nowrap}
+.wbody .wtag{margin-bottom:2px}
+/* 「去日本时买」下面的心愿：缩略图 | 名字 + 小签，点了跳到小金库那张卡 */
+li.item.jpw{grid-template-columns:44px minmax(0,1fr) auto;align-items:center}
+.jpwPic{width:44px;height:44px;border-radius:10px;overflow:hidden;display:block;background:var(--paper-2)}
+.jpwImg{width:44px;height:44px;object-fit:cover;display:block;margin:0;border:0;border-radius:0;max-width:none;max-height:none}
+.jpwPh{width:44px;height:44px;display:grid;place-items:center;background:color-mix(in srgb,var(--c,var(--accent)) 11%,var(--paper));color:color-mix(in srgb,var(--c,var(--accent)) 80%,var(--ink))}
+.jpwPh span{font-family:var(--serif);font-weight:600;font-size:12px;text-align:center;line-height:1.2;padding:2px;overflow-wrap:anywhere}
+.jpwBody{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap;line-height:var(--lh)}
+.jpwBody:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.jpwBody:hover .jpwT{color:var(--accent)}
+.jpwT{min-width:0;overflow-wrap:anywhere}
+.jpwBody .wtag{align-self:center}
+
+.foot{padding-top:16px}
 </style>
 
 <div class="wrap">
-  <header>
-    <div class="titleRow"><h1 id="hubTitle">我的小本本</h1>
-      <div class="hdrBtns">
-        <div class="infoWrap"><button type="button" id="infoBtn" class="infoBtn" aria-expanded="false" aria-controls="infoPop" aria-label="图例说明">i</button>
-          <div class="pop" id="infoPop" role="dialog" aria-label="图例说明" hidden>
-            <div class="popHead"><b>图例</b><button type="button" class="popX" id="infoClose" aria-label="关闭">✕</button></div>
-            <div class="r"><span class="tm fixed">10:30</span><span>约好的时间，不能挪</span></div>
-            <div class="r"><span class="tm">10:30</span><span>自己排的，可以挪</span></div>
-            <div class="r"><span class="tm approx">~10:30</span><span>大概这个时候</span></div>
-            <div class="r"><span class="chip pj">某个项目 · 第 2 步</span><span>属于哪个项目、第几步</span></div>
-            <div class="r"><span class="chip pj wait">第 3 步 · 等上一步</span><span>前一步还没做完，也能先勾掉</span></div>
-            <div class="r"><span class="ric" style="color:var(--accent);font-weight:700;font-size:15px;padding-left:4px">↻</span><span>生活循环，点「今天做了」记一次</span></div>
-            <div class="r"><span style="padding-left:6px;display:inline-flex"><svg class="nh" style="margin:0" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3.6 1.8 7 5 3.6 8.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>有备注，点这一行展开</span></div>
-            <div class="r"><span class="pen" style="margin:0;width:24px;height:24px;color:var(--muted)">✎</span><span>改名字、日子、分类</span></div>
-            <div class="r"><span class="skipchip">跳过</span><span>忘了做/没做，不算欠着</span></div>
-          </div></div>
-        <button type="button" id="findBtn" class="toolsBtn" aria-expanded="false" aria-controls="findBody" aria-label="找一件事"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.2"/><path d="M10.2 10.2 13.5 13.5"/></svg><span class="lbl">找</span></button>
-        <button type="button" id="addBtn" class="toolsBtn" aria-expanded="false" aria-controls="capForm" aria-label="记一件"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span class="lbl">记一件</span></button>
-      </div></div>
-  </header>
+  <h1 class="srOnly" id="hubTitle">我的小本本</h1>
 
-  <div class="toolsBody">
-    <form class="capture" id="capForm" hidden>
-      <input id="capInput" placeholder="随手丢进来，之后再排日子" autocomplete="off" aria-label="新的待办">
-      <button class="btn primary" type="submit">放进收件箱</button>
-    </form>
-    <div id="findBody" class="capture" hidden><input id="search" class="field" type="search" placeholder="找一件事，比如「买菜」" aria-label="搜索待办"></div>
-  </div>
+  <div class="tabRow">
 
   <nav class="tabs" role="tablist" id="tabs">
     <span class="tabInk" id="tabInk" aria-hidden="true"></span>
@@ -438,20 +644,22 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <button role="tab" data-tab="inbox" aria-selected="false">收件箱</button>
     <button role="tab" data-tab="routines" aria-selected="false">生活循环</button>
     <button role="tab" data-tab="buy" aria-selected="false">要买的</button>
+    <button role="tab" data-tab="jinku" aria-selected="false">小金库</button>
     <button role="tab" data-tab="fun" aria-selected="false">闲了玩</button>
     <button role="tab" data-tab="later" aria-selected="false">以后再说</button>
-    <button role="tab" data-tab="track" aria-selected="false">📈 记录</button>
+    <button role="tab" data-tab="track" aria-selected="false">记录</button>
   </nav>
+  </div>
 
   <section class="panel" id="panel"></section>
   <footer class="foot" id="foot"></footer>
 </div>
-<div class="popBackdrop" id="infoBackdrop" hidden></div>
+<div class="viewer" id="viewer" hidden><img id="viewerImg" alt=""></div>
 <div class="toast" id="toast" hidden></div>
 
 <script>
 // 小本本模板版本。升级技能时对照这个号，看页面是不是最新的。
-const TEMPLATE_VERSION = "0.2.17";
+const TEMPLATE_VERSION = "0.2.18";
 // 分类的 key 固定不改；显示名可以在数据库 meta/config 的 areaNames 里改，标题在 meta/config 的 title 里改
 let AREAS = {
   work:{name:"工作",c:"--a-work"}, partner:{name:"另一半",c:"--a-partner"}, me:{name:"我自己",c:"--a-me"},
@@ -601,7 +809,7 @@ async function goProjectSeq(pid, iid){
   const p = projects.find(x=>x.id===pid); if (!p) return;
   const tok = ++navTok;
   const prep = () => { areaFilter = null; openId = null;
-    if (q){ q = ""; $("#search").value = ""; $("#findBody").hidden = true; $("#findBtn").setAttribute("aria-expanded","false"); }
+    if (q) q = "";
     if (!projOpen) gridScrollY = 0;
     if (projOpen !== pid){ projOpen = pid; pushProj(pid); } };
   await switchTab("projects", prep);
@@ -675,15 +883,29 @@ function titleWithChev(t){ const cs = Array.from(String(t ?? "")), last = cs.pop
 // 图片：id → 地址记在 Map 里（src 稳定）；记住原图尺寸，重画时先占好位置；重画后把旧的 <img> 节点换回去，不重新加载、不闪
 const imgUrls = new Map(), imgDims = new Map(), imgPool = new Map();
 function imgSrc(id){ let u = imgUrls.get(id); if (!u){ u = "/_blob/" + id; imgUrls.set(id, u); } return u; }
-function thumbHtml(i){ const src = imgSrc(i.img), d = imgDims.get(src);
+function thumbHtml(i, id){ id = id || i.img; const src = imgSrc(id), d = imgDims.get(src);
   let wh = ""; if (d){ const k = Math.min(1, 220/d[0], 160/d[1]); wh = ` width="${Math.round(d[0]*k)}" height="${Math.round(d[1]*k)}"`; }
-  return `<img class="thumb" data-act="zoom" data-key="${esc(i.id+"|"+i.img)}" src="${esc(src)}" alt="${esc(i.title)}"${wh} decoding="async" loading="lazy">`; }
+  return `<img class="thumb" data-act="zoom" data-key="${esc(i.id+"|"+id)}" src="${esc(src)}" alt="${esc(i.title)}"${wh} decoding="async" loading="lazy">`; }
+// 一条可以挂好几张图：img、img2、img3……都显示
+const imgKeys = i => Object.keys(i).filter(k => /^img\d*$/.test(k) && i[k]).sort((a,b)=>(parseInt(a.slice(3))||1)-(parseInt(b.slice(3))||1));
+function thumbsHtml(i){ const ks = imgKeys(i); if (!ks.length) return ""; return ks.length===1 ? thumbHtml(i, i[ks[0]]) : `<div class="thumbs">${ks.map(k=>thumbHtml(i, i[k])).join("")}</div>`; }
 document.addEventListener("load", ev => { const t = ev.target;
   if (t && t.tagName === "IMG" && t.classList.contains("thumb") && t.naturalWidth) imgDims.set(t.getAttribute("src"), [t.naturalWidth, t.naturalHeight]); }, true);
+// 加载完（或失败）才显示，淡入；已经加载过的节点会被复用，不会再闪
+document.addEventListener("load", ev => { const t = ev.target; if (t && t.tagName === "IMG" && t.dataset && t.dataset.key) t.classList.add("ld"); }, true);
+document.addEventListener("error", ev => { const t = ev.target; if (t && t.tagName === "IMG" && t.dataset && t.dataset.key) t.classList.add("ld"); }, true);
+// 没图的心愿 / 账目：同尺寸方块、淡底色，中间用页面字体排名字开头（品牌或前两个字）；不用图标、不用 emoji
+const WISH_TINT = ["--a-me","--a-hobby","--a-pet","--a-project","--a-partner","--a-health","--a-work"];
+function wishLabel(t){ t = splitEmoji(String(t||"")).n.replace(/[（(《【].*$/,"").trim();
+  const m = t.match(/^[A-Za-z][A-Za-z0-9.'’&-]*(?:\s+[A-Z][A-Za-z0-9.'’&-]*)?/); if (m) return m[0].slice(0, 14);
+  return Array.from(t).slice(0, 2).join("") || "·"; }
+function wishPh(w, cls){ let h = 0; for (const ch of String(w.id||w.title||"")) h = (h*31 + ch.charCodeAt(0)) >>> 0;
+  return `<div class="${cls}" style="--c:var(${WISH_TINT[h % WISH_TINT.length]})" aria-hidden="true"><span>${esc(wishLabel(w.title))}</span></div>`; }
 function adoptImgs(root){
-  root.querySelectorAll("img.thumb[data-key]").forEach(n => { const k = n.dataset.key, old = imgPool.get(k);
+  root.querySelectorAll("img[data-key]").forEach(n => { const k = n.dataset.key, old = imgPool.get(k);
     if (old && old !== n && !old.isConnected && old.getAttribute("src") === n.getAttribute("src")){ old.alt = n.alt; n.replaceWith(old); }
     else imgPool.set(k, n); });
+  root.querySelectorAll("img[data-key]:not(.ld)").forEach(n => { if (n.complete && n.naturalWidth) n.classList.add("ld"); });
   if (imgPool.size > 300) for (const [k, n] of imgPool) if (!n.isConnected) imgPool.delete(k); }
 // 展开/收起备注：只改被点的这一行（不重画整页，图片不会重新加载）
 function toggleNote(li, it){
@@ -720,7 +942,7 @@ function itemRow(i){
   const tAttrs = hasNote ? ` role="button" tabindex="0" aria-expanded="${nOpen}" ${nOpen?` aria-controls="${nid}"`:""} title="${nOpen?"收起备注":"看备注"}"` : "";
   let html = `<li class="item ${dn?"done":""} ${sk?"skipped":""} ${locked?"locked":""}" data-id="${i.id}">
     <button class="chk" data-act="toggle" aria-label="${dn?"标记为没做":"标记为做完"}"></button>
-    <div class="body" style="min-width:0"${hasNote?` data-act="note"`:""}><div class="t"${tAttrs}>${adot}${timeHtml(i)}${hasNote?titleWithChev(i.title):esc(i.title)}${i.mins&&!wk?`<span class="dur">${durTxt(i.mins)}</span>`:""}</div>${meta?`<div class="meta">${meta}</div>`:""}${nOpen?`<div class="note" id="${nid}">${esc(i.note)}</div>`:""}${i.img?thumbHtml(i):""}</div>
+    <div class="body${wk?" g":""}" style="min-width:0"${hasNote?` data-act="note"`:""}><div class="t"${tAttrs}>${adot}${wk ? (timeHtml(i) || `<span class="tm tm0" aria-hidden="true"></span>`) : timeHtml(i)}<span class="tx">${hasNote?titleWithChev(i.title):esc(i.title)}${i.mins&&!wk?`<span class="dur">${durTxt(i.mins)}</span>`:""}</span></div>${meta?`<div class="meta">${meta}</div>`:""}${nOpen?`<div class="note" id="${nid}">${esc(i.note)}</div>`:""}${thumbsHtml(i)}</div>
     <button type="button" class="pen" data-act="edit" aria-label="编辑" aria-pressed="${openId===i.id}">✎</button>`;
   if (openId === i.id) html += editor(i);
   return html + `</li>`;
@@ -741,7 +963,7 @@ function editor(i){
     ${i.project || i.waitFor || i.notBefore ? `<label>等什么（可不填）<input id="e-waitfor" value="${esc(i.waitFor||"")}" placeholder="比如「等体检报告」"></label>
     <label>不早于（这天前做不了）<input id="e-notbefore" type="date" value="${i.notBefore||""}"></label>` : ""}
     <label style="grid-column:1/-1">备注<textarea id="e-note">${esc(i.note||"")}</textarea></label>
-    ${assetsNs?`<label>图片（截图、照片）<input id="e-img" type="file" accept="image/*"></label>${i.img?`<button class="btn" data-act="rmimg" style="align-self:end">去掉图片</button>`:""}`:""}
+    ${assetsNs?`<label>${i.img?"再加一张图":"图片（截图、照片）"}<input id="e-img" type="file" accept="image/*"></label>${i.img?`<button class="btn" data-act="rmimg" style="align-self:end">去掉图片</button>`:""}`:""}
     <div class="row">
       <button class="btn primary" data-act="save">保存</button>
       <button class="btn" data-act="later">${i.status==="someday"?"放回待办":"以后再说"}</button>
@@ -972,9 +1194,60 @@ function renderInbox(){
   // 排在「以后」那条线的项目也在这里露个名字：它们同样是「还没排」的，点一下去项目页
   const lp = projects.filter(p=>laneOf(p)==="later");
   const lpHtml = lp.length ? `<div class="box"><h2>以后的项目 <span class="count">${lp.length}</span></h2><div class="lateProj">${lp.map(p=>`<button type="button" class="btn" data-goproj="${p.id}">${esc(p.title)} ›</button>`).join("")}</div></div>` : "";
-  return listBox("还没排日子的", list, "收件箱是空的。想到什么就从上面丢进来。") + lpHtml + `<div class="status">点一条，给它选一天、选个分类。项目里的步骤在「项目」页。</div>`;
+  return listBox("还没排日子的", list, "收件箱是空的。想到什么跟小秘书说一声就会记进来。") + lpHtml + `<div class="status">点一条，给它选一天、选个分类。项目里的步骤在「项目」页。</div>`;
 }
-function renderBuy(){ return listBox("要买的", open().filter(i=>i.kind==="buy" && i.status!=="someday"), "没有要买的东西。"); }
+function renderBuy(){
+  return listBox("要买的", open().filter(i=>i.kind==="buy" && i.status!=="someday"), "没有要买的东西。") + jpWishBox()
+    + `<div class="jkRule">种草、心愿单在「小金库」的「想要的」里。</div>`;
+}
+// 心愿单里标了 where=japan / japan? 的（等去日本时买），在「要买的」下面也列一遍，点了跳到小金库那张卡
+const WHERE_TAG = {"japan":"日本买", "japan?":"日本？"};
+const jpWishes = () => wishes.filter(w => w && !w.bought && (w.where === "japan" || w.where === "japan?"));
+function jpWishBox(){
+  const ws = jpWishes(); if (!ws.length) return "";
+  return `<div class="box"><h2>心愿单里在日本买的 <span class="count">${ws.length}</span></h2><ul class="items">${ws.map(w =>
+    `<li class="item jpw"><span class="jpwPic">${w.img ? `<img class="jpwImg" data-key="${esc("jw|"+w.id+"|"+w.img)}" src="${esc(imgSrc(w.img))}" alt="" loading="lazy" decoding="async">` : wishPh(w, "jpwPh")}</span>
+      <button type="button" class="jpwBody" data-gowish="${esc(w.id)}"><span class="jpwT">${esc(w.title||"")}</span><span class="wtag">${WHERE_TAG[w.where]}</span></button><span></span></li>`).join("")}</ul></div>`; }
+// 小金库：ledger {amount, date, kind:"in"|"out", title, note, img, pending} + wishes {title, img, price, url, note, order, added, bought, where}
+// 余额 = 收入 − 已花（pending 的不算，单独写「另有待定」）。货币符号、底部那句规则从 meta/config 的 currency / jinkuNote 读
+let ledger = [], wishes = [], CUR = "$", JINKU_NOTE = "只记想要的、好玩的个人开销；家里一起用的、必需品、补货不算。";
+const money = n => CUR + Number(n).toLocaleString("en-US", {minimumFractionDigits: Number(n) % 1 ? 2 : 0, maximumFractionDigits: 2});
+function renderJinku(){
+  const L = ledger.filter(r => r && r.date);
+  let inc = 0, out = 0, pend = 0;
+  for (const r of L){ const a = Number(r.amount) || 0; if (r.kind === "in") inc += a; else if (r.pending) pend += a; else out += a; }
+  const bal = Math.round((inc - out) * 100) / 100;
+  let h = `<div class="jkTop"><div class="jkEy">小金库 · 还能花</div><div class="jkBal"><small>${esc(CUR)}</small>${bal.toLocaleString("en-US", {maximumFractionDigits: 2})}</div>`
+    + `<div class="jkSub">${pend ? `另有待定 ${money(Math.round(pend*100)/100)}（定下来再算）` : L.length ? "" : "还没有记录"}</div></div>`;
+  const ws = wishes.filter(w => w && !w.bought).sort((a,b) => ((a.order ?? 99) - (b.order ?? 99)) || (String(b.added||"") < String(a.added||"") ? -1 : 1));
+  if (ws.length){
+    h += `<div class="jkH"><h2>想要的</h2><span class="count">${ws.length}</span></div><div class="wgrid">` + ws.map(w =>
+      `<div class="wcard" id="${esc("wish-"+w.id)}">${w.img ? `<img class="wimg" data-view data-key="${esc("w|"+w.id+"|"+w.img)}" src="${esc(imgSrc(w.img))}" alt="${esc(w.title)}" loading="lazy" decoding="async">` : wishPh(w, "wph")}
+        <div class="wbody">${WHERE_TAG[w.where] ? `<span class="wtag">${WHERE_TAG[w.where]}</span>` : ""}<div class="wt">${esc(w.title||"")}</div>${w.price ? `<div class="wp">${esc(w.price)}</div>` : ""}${w.note ? `<div class="wn">${esc(w.note)}</div>` : ""}${w.url ? `<a href="${esc(w.url)}" target="_blank" rel="noopener">看看 →</a>` : ""}</div></div>`).join("") + `</div>`;
+  }
+  const byM = {}; for (const r of L) (byM[r.date.slice(0,7)] ||= []).push(r);
+  for (const k of Object.keys(byM).sort().reverse()){
+    const list = byM[k].sort((a,b) => a.date < b.date ? 1 : a.date > b.date ? -1 : (a.kind === "in" ? 1 : -1));
+    const spent = list.filter(r => r.kind !== "in" && !r.pending).reduce((s, r) => s + (Number(r.amount) || 0), 0);
+    const [y, m] = k.split("-");
+    h += `<div class="jkH"><h2>${Number(y) !== new Date().getFullYear() ? y + " · " : ""}${Number(m)} 月</h2><span class="ms">花了 ${money(Math.round(spent*100)/100)}</span></div><div class="jkList">`
+      + list.map(r => { const [, mm, dd] = r.date.split("-"), d = `${Number(mm)}/${Number(dd)}`;
+        const meta = `<div class="jm"><div class="jt">${esc(r.title||"")}</div><div class="jd">${d}</div></div>`;
+        if (r.kind === "in") return `<div class="jkRow in">${meta}<div class="ja">+${money(r.amount)}</div></div>`;
+        const pic = r.img ? `<img class="jth" data-view data-key="${esc("l|"+r.id+"|"+r.img)}" src="${esc(imgSrc(r.img))}" alt="${esc(r.title||"")}" loading="lazy" decoding="async">` : wishPh(r, "jph");
+        return `<div class="jkRow ${r.pending ? "pend" : ""}" ${r.note ? `title="${esc(r.note)}"` : ""}>${pic}${meta}<div class="ja">${r.pending ? "待定 " : ""}−${money(r.amount)}</div></div>`; }).join("") + `</div>`;
+  }
+  if (JINKU_NOTE) h += `<div class="jkRule">${esc(JINKU_NOTE)}</div>`;
+  return h;
+}
+// 点图看大图（小金库里的图）
+document.addEventListener("click", ev => {
+  const v = $("#viewer"); if (!v) return;
+  const im = ev.target.closest("img[data-view]");
+  if (im){ $("#viewerImg").src = im.src; $("#viewerImg").alt = im.alt; v.hidden = false; return; }
+  if (!v.hidden && v.contains(ev.target)) v.hidden = true;
+});
+document.addEventListener("keydown", ev => { if (ev.key === "Escape" && $("#viewer")) $("#viewer").hidden = true; });
 function renderFun(){
   const f = open().filter(i=>i.kind==="fun" && i.status!=="someday" && !i.due);
   return `<div class="status">闲下来不知道干嘛的时候来这里挑一件。不排日子，不算任务。</div>`
@@ -1002,30 +1275,88 @@ function renderRoutines(){
       ${rState(r).s==="book"&&bookOpen!==r.id?`<button class="btn sm primary" data-ract="book" data-rid="${r.id}">约好了</button>`:rState(r).s==="booked"?`<span></span>`:`<button class="btn sm" data-ract="did" data-rid="${r.id}">今天做了</button>`}</li>`).join("")}</ul></div>`;
 }
 
-// 📈 记录：tracks 集合 {kind, date, n, title, sub, value, avg?, note?}。想长期记的东西（分数、体重、跑步…）一种一个 kind；
-// 新加一种 = 写一条新 kind 的文档，页面自动多一块。TRACK_KINDS 只是可选的显示名（avgLbl 有对比值时用，best:true 显示每项最好）
-const TRACK_KINDS = {};
+// 📈 记录：tracks 集合 {kind, date, n, title, sub, value, avg?, venue?, note?, img?}。想长期记的东西一种一个 kind；
+// 新加一种 = 写一条新 kind 的文档，页面自动多一张卡。每种一张卡，默认收起，点开看内容。
+// TRACK_KINDS 是内置的显示方式；meta/config 的 trackKinds 可以加 / 改（{kind:{name, avgLbl, best, groupDays, photos, meals}}）：
+//   avgLbl 有对比值时用；best:true 显示每项最好；groupDays 按天分组、先露几天；photos:true 照片网格（比如皮肤）；meals:true 按天、按顿排（吃了什么）
+const TRACK_KINDS = {
+  meal:{name:"吃了什么", meals:true, groupDays:2},
+  skin:{name:"皮肤", photos:true}
+};
+// 没在上面写的 kind：常见英文名给个中文名，其余原样显示
+const TRACK_FALLBACK = {food:"吃了什么", meals:"吃了什么", weight:"体重", sleep:"睡眠", workout:"运动", gym:"运动", run:"跑步", other:"其他"};
+const trackCfg = k => TRACK_KINDS[k] || {name: TRACK_FALLBACK[k] || String(k || "其他")};
+// 一顿饭：sub 可能是 "lunch" 或「午饭 · 在家」
+const MEAL_EN = {breakfast:"早饭", brunch:"早午饭", lunch:"午饭", snack:"加餐", dinner:"晚饭", supper:"夜宵"};
+const mealSub = r => { const s = String(r.sub || "").trim(); return MEAL_EN[s.toLowerCase()] || s; };
+function mealRank(r){ const s = (mealSub(r) + " " + (r.title || "")).toLowerCase();
+  return /早午/.test(s) ? 1 : /早|breakfast/.test(s) ? 0 : /午饭|lunch/.test(s) ? 2 : /加餐|snack|下午/.test(s) ? 3 : /晚|dinner/.test(s) ? 4 : /夜宵|supper/.test(s) ? 5 : 2.5; }
+// 标题开头已经写了「午饭：」就不在小字里重复
+const mealTitle = r => String(r.title || "").replace(/^(早饭|早午饭|午饭|晚饭|加餐|夜宵)[：:]\s*/, "");
+function mealRow(r){
+  const lbl = [mealSub(r), r.venue].filter(Boolean).join(" · ");
+  return `<div class="mr">${lbl?`<div class="ml">${esc(lbl)}</div>`:""}<div class="mt2">${esc(mealTitle(r))}</div>${r.note?`<div class="tn">${esc(r.note)}</div>`:""}${thumbsHtml(r)}</div>`; }
+const TRACK_SHOW = 5;   // 展开后先显示最近几条，其余收进「再看 N 条」
 let tracks = [];
+// 哪些卡是展开的：记在这台设备上
+const trkOpen = new Set();
+try { (JSON.parse(localStorage.getItem("hub.trkOpen")||"[]")||[]).forEach(k=>trkOpen.add(k)); } catch(e) {}
+function saveTrk(){ try { localStorage.setItem("hub.trkOpen", JSON.stringify([...trkOpen])); } catch(e) {} }
 const num = v => { const x = Number(v); return isFinite(x) && v !== null && v !== "" ? x : null; };
 const fmtVal = v => { const x = num(v); return x === null ? esc(v ?? "") : (Number.isInteger(x) ? String(x) : x.toFixed(3).replace(/0+$/,"").replace(/\.$/,"")); };
-function trackBox(kind, list, cfg){
-  cfg = cfg || {name: kind};
-  const dates = [...new Set(list.map(r=>r.date||""))].sort().reverse();
+const byDateDesc = (a,b) => String(b.date||"") < String(a.date||"") ? -1 : String(b.date||"") > String(a.date||"") ? 1 : (b.n||0)-(a.n||0);
+const moreFold = (n, inner) => n ? `<details class="pgrp trkMore"><summary class="pgh">再看 ${n} 条 ${PCAR}</summary>${inner}</details>` : "";
+function trkRow(r, cfg){
+  const v = num(r.value), a = num(r.avg), df = v!==null && a!==null ? v - a : null;
+  const dTxt = df===null ? `<span class="td"></span>` : `<span class="td ${df>=0?"up":"dn"}" title="${esc(cfg.avgLbl||"对比值")} ${fmtVal(a)}">${df>=0?"+":"−"}${Math.abs(df).toFixed(2)}</span>`;
+  return `<div class="tr"><span class="tt">${esc(r.title||"")}${r.sub?`<span class="ts">${esc(r.sub)}</span>`:""}</span><span class="tv">${r.value!=null?fmtVal(r.value):""}</span>${dTxt}${r.note?`<div class="tn">${esc(r.note)}</div>`:""}</div>`; }
+function dayGroup(d, rs, cfg){
+  const venues = [...new Set(rs.map(r=>r.venue).filter(Boolean))].join(" / ");
+  return `<div class="tg"><span class="gd">${d ? esc(relDay(d)) + absHtml(d) : "没写日子"}</span>${venues?`<span class="gv">${esc(venues)}</span>`:""}</div>` + rs.slice().sort((a,b)=>(a.n||0)-(b.n||0)).map(r=>trkRow(r,cfg)).join(""); }
+// 一条照片记录：日期、阶段、当天状况（照片在上面的网格里）
+function skinRow(r){
+  return `<div class="skr"><div class="tg"><span class="gd">${r.date ? esc(relDay(r.date)) + absHtml(r.date) : "没写日子"}</span>${r.sub?`<span class="gv">${esc(r.sub)}</span>`:""}</div>`
+    + (r.note?`<div class="tn">${esc(r.note)}</div>`:"") + `</div>`; }
+function trkBody(kind, list, cfg){
+  const ls = list.slice().sort(byDateDesc);
+  if (cfg.photos){
+    const ph = ls.filter(r=>imgKeys(r).length);
+    const grid = ph.length ? `<div class="skinGrid">${ph.flatMap(r=>imgKeys(r).map(k=>`<figure>${thumbHtml(r, r[k])}<figcaption>${esc(absDay(r.date||""))}</figcaption></figure>`)).join("")}</div>` : "";
+    const head = ls.slice(0, TRACK_SHOW), rest = ls.slice(TRACK_SHOW);
+    return grid + head.map(skinRow).join("") + moreFold(rest.length, rest.map(skinRow).join(""));
+  }
+  if (cfg.meals){
+    const dates = [...new Set(ls.map(r=>r.date||""))];
+    const grp = ds => ds.map(d => `<div class="tg"><span class="gd">${d ? esc(relDay(d)) + absHtml(d) : "没写日子"}</span></div>`
+      + ls.filter(r=>(r.date||"")===d).sort((a,b)=>mealRank(a)-mealRank(b)).map(mealRow).join("")).join("");
+    const show = dates.slice(0, cfg.groupDays||2), rest = dates.slice(cfg.groupDays||2);
+    return grp(show) + moreFold(ls.filter(r=>rest.includes(r.date||"")).length, grp(rest));
+  }
   let best = "";
-  if (cfg.best){ const m = new Map(); for (const r of list){ const v = num(r.value); if (v===null) continue; const k = r.title||""; if (!m.has(k) || v > m.get(k)) m.set(k, v); }
+  if (cfg.best){ const m = new Map(); for (const r of ls){ const v = num(r.value); if (v===null) continue; const k = r.title||""; if (!m.has(k) || v > m.get(k)) m.set(k, v); }
     const bs = [...m.entries()].sort((a,b)=>b[1]-a[1]);
     if (bs.length) best = `<div class="pgh" style="margin:0 0 2px">每项最好</div><div class="best">${bs.map(([t,v])=>`<span>${esc(t)}<b>${fmtVal(v)}</b></span>`).join("")}</div>`; }
-  const groups = dates.map(d => { const rs = list.filter(r=>(r.date||"")===d).sort((a,b)=>(a.n||0)-(b.n||0));
-    return `<div class="tg"><span class="gd">${d ? esc(relDay(d)) + absHtml(d) : "没写日子"}</span></div>`
-      + rs.map(r => { const v = num(r.value), a = num(r.avg), df = v!==null && a!==null ? v - a : null;
-        const dTxt = df===null ? `<span class="td"></span>` : `<span class="td ${df>=0?"up":"dn"}" title="${esc(cfg.avgLbl||"对比值")} ${fmtVal(a)}">${df>=0?"+":"−"}${Math.abs(df).toFixed(2)}</span>`;
-        return `<div class="tr"><span class="tt">${esc(r.title||"")}${r.sub?`<span class="ts">${esc(r.sub)}</span>`:""}</span><span class="tv">${fmtVal(r.value)}</span>${dTxt}${r.note?`<div class="tn">${esc(r.note)}</div>`:""}</div>`; }).join(""); }).join("");
-  return `<div class="box trk"><h2>${esc(cfg.name)} <span class="count">${list.length}</span></h2>${list.some(r=>num(r.avg)!==null) ? `<div class="status">右边的小数字 = 比${esc(cfg.avgLbl||"对比值")}高（绿）/ 低（红）多少</div>` : ""}${best}${groups}</div>`;
+  const note = ls.some(r=>num(r.avg)!==null) ? `<div class="status">右边的小数字 = 比${esc(cfg.avgLbl||"对比值")}高（绿）/ 低（红）多少</div>` : "";
+  if (cfg.groupDays){
+    const dates = [...new Set(ls.map(r=>r.date||""))];
+    const show = dates.slice(0, cfg.groupDays), rest = dates.slice(cfg.groupDays);
+    const grp = ds => ds.map(d=>dayGroup(d, ls.filter(r=>(r.date||"")===d), cfg)).join("");
+    return note + best + grp(show) + moreFold(ls.filter(r=>rest.includes(r.date||"")).length, grp(rest));
+  }
+  const row = r => `<div class="tr"><span class="tt">${esc(r.title||"")}${r.sub?`<span class="ts">${esc(r.sub)}</span>`:""}</span><span class="td" style="color:var(--muted)">${r.date?esc(relDay(r.date)):""}</span><span class="tv">${r.value!=null?fmtVal(r.value):""}</span>${r.note?`<div class="tn">${esc(r.note)}</div>`:""}</div>`;
+  return note + best + ls.slice(0, TRACK_SHOW).map(row).join("") + moreFold(Math.max(0, ls.length-TRACK_SHOW), ls.slice(TRACK_SHOW).map(row).join(""));
 }
+// 一种记录一张卡：头上是名字、条数、最近一次（太长就截断）；点开看内容
+function trkCard(key, name, count, lastDate, lastTxt, body){
+  const open = trkOpen.has(key);
+  return `<details class="box trk trkCard" data-trk="${esc(key)}" ${open?"open":""}><summary class="trkHead"><span class="th">${esc(name)}</span><span class="count">${count}</span><span class="tl2">${lastDate?`最近 ${esc(relDay(lastDate))}`:""}${lastTxt?`<span class="lv">${lastTxt}</span>`:""}</span>${PCAR}</summary><div class="trkBody">${open ? body() : ""}</div></details>`; }
 function renderTrack(){
-  const kinds = [...new Set(tracks.map(r=>r.kind||"other"))].sort((a,b)=>(TRACK_KINDS[a]?0:1)-(TRACK_KINDS[b]?0:1));
-  const h = kinds.map(k => trackBox(k, tracks.filter(r=>(r.kind||"other")===k), TRACK_KINDS[k])).join("");
-  return h || `<div class="empty">还没有记录。想长期记的东西（分数、体重、跑步…），拍给小秘书或者说一声，就会记在这里。</div>`;
+  const kinds = [...new Set(tracks.map(r=>r.kind||"other"))].sort((a,b)=>(TRACK_KINDS[a]?0:1)-(TRACK_KINDS[b]?0:1) || (a<b?-1:1));
+  const h = kinds.map(k => { const list = tracks.filter(r=>(r.kind||"other")===k), cfg = trackCfg(k);
+    const last = cfg.meals ? (list.slice().sort((a,b)=>byDateDesc(a,b) || mealRank(b)-mealRank(a))[0] || {}) : (list.slice().sort(byDateDesc)[0] || {});
+    const lastTxt = cfg.photos ? (imgKeys(last).length ? "有照片" : "") : cfg.meals ? esc([mealSub(last).split(" · ")[0], mealTitle(last)].filter(Boolean).join(" ")) : last.value!=null ? `${esc(last.title||"")} <b>${fmtVal(last.value)}</b>` : esc(last.title||"");
+    return trkCard(k, cfg.name, list.length, last.date, lastTxt, () => trkBody(k, list, cfg)); }).join("");
+  return h || `<div class="empty">还没有记录。想长期记的东西（分数、体重、跑步、吃了什么、照片…），拍给小秘书或者说一声，就会记在这里。</div>`;
 }
 
 let q = "";
@@ -1069,7 +1400,7 @@ function renderInner(){
   const todayN = op.filter(i=>i.due===t).length + rToday, lateN = op.filter(i=>i.due && i.due<t).length, inboxN = op.filter(i=>!i.due && !i.project && (i.kind||"task")==="task").length;
   const doingN = projects.filter(p=>p.stage==="doing").length;
   if (q){ p.innerHTML = renderSearch(); return; }
-  p.innerHTML = tab==="week"?renderWeek():tab==="projects"?renderProjects():tab==="areas"?renderAreas():tab==="inbox"?renderInbox():tab==="routines"?renderRoutines():tab==="buy"?renderBuy():tab==="fun"?renderFun():tab==="track"?renderTrack():renderLater();
+  p.innerHTML = tab==="week"?renderWeek():tab==="projects"?renderProjects():tab==="areas"?renderAreas():tab==="inbox"?renderInbox():tab==="routines"?renderRoutines():tab==="buy"?renderBuy():tab==="fun"?renderFun():tab==="track"?renderTrack():tab==="jinku"?renderJinku():renderLater();
 }
 
 async function write(ref, fn, okMsg){
@@ -1079,12 +1410,20 @@ async function write(ref, fn, okMsg){
 
 document.addEventListener("click", async ev => {
   const tb = ev.target.closest("#tabs button");
-  if (tb){ navTok++; switchTab(tb.dataset.tab, () => { areaFilter=null; q=""; $("#search").value=""; openId=null; projOpen=null; }); return; }
+  if (tb){ navTok++; switchTab(tb.dataset.tab, () => { areaFilter=null; q=""; openId=null; projOpen=null; }); return; }
   if (ev.target.closest("[data-fixedonly]")){ fixedOnly = !fixedOnly; saveFixedOnly(); render(); return; }
   const wsb = ev.target.closest("[data-waits]");
   if (wsb){ waitsOpen = !waitsOpen; try { localStorage.setItem("hub.waitsOpen", waitsOpen?"1":""); } catch(e) {} render(); return; }
   const ml = ev.target.closest("[data-mail]");
   if (ml){ if (ml.dataset.mail === "more"){ mailOpen = true; render(); } else await markMailSeen(); return; }
+  const gw = ev.target.closest("[data-gowish]");
+  if (gw){ const wid = gw.dataset.gowish; navTok++;
+    await switchTab("jinku", () => { areaFilter=null; q=""; openId=null; projOpen=null; });
+    const card = document.getElementById("wish-" + wid);
+    if (card){ const r = card.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > innerHeight - 16){ if (reduceMotion()) card.scrollIntoView({block:"center"}); else await easedScrollTo(scrollEl().scrollTop + r.top - Math.max(16, (innerHeight - r.height)/2), 450); }
+      pulse(card, true); }
+    return; }
   const po = ev.target.closest("[data-popen]");
   if (po){ openProject(po.dataset.popen); return; }
   if (ev.target.closest("[data-pback]")){ closeProject(); return; }
@@ -1124,6 +1463,7 @@ document.addEventListener("click", async ev => {
   if (pb && db){ const host = pb.closest("[data-pid]"); const pr = host && projects.find(x=>x.id===host.dataset.pid); if(!pr) return;
     const stg = pb.dataset.pact, v = {stage:stg}; if (stg==="doing" && !pr.started) v.started = todayStr(); if (stg==="done"){ v.doneAt = todayStr(); archiveOpen = true; }
     await write(db.doc("projects/"+pr.id), ref=>ref.update(v), stg==="doing"?"开工了":stg==="done"?"项目完成":"先放着了"); return; }
+  const zt = ev.target.closest('.trkBody [data-act="zoom"]'); if (zt){ zt.classList.toggle("big"); return; }
   const a = ev.target.closest("[data-act]"); if (!a) return;
   // 点备注区里的链接/选中文字时不收起
   if (a.dataset.act==="note" && (ev.target.closest("a") || String(getSelection()||"").length)) return;
@@ -1150,7 +1490,7 @@ document.addEventListener("click", async ev => {
     case "edit": openId = openId===id?null:id; render(); break;
     case "skip": openId=null; await write(ref, r=>r.update(it.status==="skipped"?{status:"todo"}:{status:"skipped",doneAt:null}), it.status==="skipped"?"放回待办了":"跳过了，不算欠着"); break;
     case "zoom": a.classList.toggle("big"); break;
-    case "rmimg": await write(ref, r=>r.update({img:null}), "图片去掉了"); break;
+    case "rmimg": { const z = {}; imgKeys(it).forEach(k => z[k] = null); await write(ref, r=>r.update(z), "图片去掉了"); break; }
     case "close": openId=null; render(); break;
     case "later": openId=null; await write(ref, r=>r.update({status: it.status==="someday"?"todo":"someday"}), it.status==="someday"?"放回待办了":"放到以后再说了"); break;
     case "del": openId=null; await write(ref, r=>r.delete(), "删掉了"); break;
@@ -1158,13 +1498,13 @@ document.addEventListener("click", async ev => {
       const v = {title:$("#e-title").value.trim()||it.title, due:$("#e-due").value||null, time:$("#e-time").value||null, mins:Number($("#e-mins").value)||null, area:$("#e-area").value||null, kind:$("#e-kind").value, note:$("#e-note").value.trim(), fixed:$("#e-fixed").value==="1", approx:$("#e-fixed").value==="approx", project:$("#e-proj").value||null, step:Number($("#e-step").value)||null};
       if ($("#e-waitfor")){ v.waitFor = $("#e-waitfor").value.trim(); v.notBefore = $("#e-notbefore").value || null; }
       const f = $("#e-img") && $("#e-img").files[0];
-      if (f && assetsNs){ try { const up = await assetsNs.upload(f); v.img = up.id; } catch(e){ toast(e && e.code==="too_large" ? "图片太大了" : "图片没传上"); } }
+      if (f && assetsNs){ try { const up = await assetsNs.upload(f); const ks = imgKeys(it); if (!ks.length) v.img = up.id; else { let n = 2; while (it["img"+n]) n++; v["img"+n] = up.id; } } catch(e){ toast(e && e.code==="too_large" ? "图片太大了" : "图片没传上"); } }
       openId=null; await write(ref, r=>r.update(v), "存好了"); break; }
   }
 });
 
 document.addEventListener("submit", async ev => {
-  const f = ev.target; if (f.id==="capForm" || !db) return;
+  const f = ev.target; if (!db) return;
   ev.preventDefault();
   const inp = f.querySelector("input"); const v = inp.value.trim(); if (!v) return; inp.value = "";
   if (f.classList.contains("addstep")){ const pr = projects.find(x=>x.id===f.dataset.pid); if(!pr) return;
@@ -1176,13 +1516,7 @@ document.addEventListener("submit", async ev => {
     await write(db.collection("projects"), c=>c.add({title:v, stage:"idea", area:"project", why:"", created:todayStr()}), "放进点子池了");
   }
 });
-document.addEventListener("toggle", ev => { const d = ev.target; if (d.tagName==="DETAILS" && d.hasAttribute("data-archive")) archiveOpen = d.open; if (d.tagName==="DETAILS" && d.dataset.pid){ d.open ? openProjs.add(d.dataset.pid) : openProjs.delete(d.dataset.pid); } }, true);
-$("#capForm").addEventListener("submit", async ev => {
-  ev.preventDefault();
-  const v = $("#capInput").value.trim(); if (!v || !db) return;
-  $("#capInput").value = "";
-  await write(db.collection("items"), c=>c.add({title:v, status:"todo", kind:"task", area:null, due:null, note:"", created:todayStr()}), "放进收件箱了");
-});
+document.addEventListener("toggle", ev => { const d = ev.target; if (d.tagName==="DETAILS" && d.dataset.trk){ const k = d.dataset.trk, was = trkOpen.has(k); d.open ? trkOpen.add(k) : trkOpen.delete(k); saveTrk(); if (d.open && !was) render(); } if (d.tagName==="DETAILS" && d.hasAttribute("data-archive")) archiveOpen = d.open; if (d.tagName==="DETAILS" && d.dataset.pid){ d.open ? openProjs.add(d.dataset.pid) : openProjs.delete(d.dataset.pid); } }, true);
 document.addEventListener("click", ev => {
   document.querySelectorAll("details.pmenu[open]").forEach(d => { if (!d.contains(ev.target)) d.open = false; });
 }, true);
@@ -1190,31 +1524,13 @@ document.addEventListener("keydown", ev => { if (ev.key === "Escape") document.q
 // 键盘：有备注的行标题是 role=button，Enter / 空格 展开收起
 document.addEventListener("keydown", ev => { const t = ev.target;
   if ((ev.key==="Enter" || ev.key===" ") && t.matches && t.matches('.t[role="button"], [data-waits]')){ ev.preventDefault(); t.click(); } });
-$("#search").addEventListener("input", e => { q = e.target.value.trim(); render(); });
-const setInfo = (on, refocus) => { const was = !$("#infoPop").hidden;
-  $("#infoPop").hidden = !on; $("#infoBackdrop").hidden = !on; $("#infoBtn").setAttribute("aria-expanded", String(on));
-  if (on && !was) $("#infoClose").focus({preventScroll:true}); else if (!on && was && refocus) $("#infoBtn").focus({preventScroll:true}); };
-$("#infoBtn").addEventListener("click", () => setInfo($("#infoPop").hidden));
-$("#infoClose").addEventListener("click", () => setInfo(false, true));
-document.addEventListener("click", ev => { if (!ev.target.closest(".infoWrap")) setInfo(false); }, true);
-document.addEventListener("keydown", ev => { if (ev.key === "Escape") setInfo(false, true); });
-// 记一件、找 分成两个按钮，一次只开一个
-function setPanel(which){
-  const add = which==="add", find = which==="find";
-  $("#capForm").hidden = !add; $("#addBtn").setAttribute("aria-expanded", String(add));
-  $("#findBody").hidden = !find; $("#findBtn").setAttribute("aria-expanded", String(find));
-  if (!find && q){ q=""; $("#search").value=""; render(); }
-  if (add) $("#capInput").focus(); if (find) $("#search").focus();
-}
-$("#addBtn").addEventListener("click", () => setPanel($("#capForm").hidden ? "add" : null));
-$("#findBtn").addEventListener("click", () => setPanel($("#findBody").hidden ? "find" : null));
 $("#foot").textContent = `小秘书 · 小本本 v${TEMPLATE_VERSION}`;
 render();
 try { document.fonts && document.fonts.ready.then(()=>placeInk()); } catch(e) {}
 addEventListener("resize", () => placeInk());
 // 演示模式：网址末尾加 #demo，用假数据在内存里跑一遍（不读写任何真数据），方便截图和预览
 function demoDb(){
-  const t = todayStr(), d = n => addDays(t, n), store = {items:{}, routines:{}, projects:{}, meta:{}, tracks:{}}, subs = {items:[], routines:[], projects:[], meta:[], tracks:[]};
+  const t = todayStr(), d = n => addDays(t, n), store = {items:{}, routines:{}, projects:{}, meta:{}, tracks:{}, ledger:{}, wishes:{}}, subs = {items:[], routines:[], projects:[], meta:[], tracks:[], ledger:[], wishes:[]};
   let seq = 0; const put = (c, v, id) => { id = id || (c[0] + (++seq)); store[c][id] = v; return id; };
   put("meta", {title:"我的小本本", areaNames:{partner:"另一半", pet:"宠物"}}, "config");
   // 邮件小结（后台任务写的）：两条没看过的
@@ -1254,7 +1570,16 @@ function demoDb(){
   // 演示用的图片：直接放在内存里，不读真的图片库
   [["demo-1","#BFD3EE",300,200],["demo-2","#F2C9B8",200,280],["demo-3","#CDE6D3",280,210]].forEach(([id,c,w,h]) => imgUrls.set(id, "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="100%" height="100%" rx="8" fill="${c}"/><circle cx="${w/2}" cy="${h/2}" r="${Math.min(w,h)/5}" fill="#fff" opacity=".7"/></svg>`)));
   [{kind:"跑步（公里）", date:d(-6), title:"晨跑", value:4.2}, {kind:"跑步（公里）", date:d(-2), title:"晨跑", value:5.1, note:"后半程配速掉了"},
-   {kind:"跑步（公里）", date:d(-2), n:2, title:"晚上快走", value:2}].forEach(v => put("tracks", v));
+   {kind:"跑步（公里）", date:d(-2), n:2, title:"晚上快走", value:2},
+   {kind:"meal", date:t, sub:"breakfast", title:"燕麦 + 酸奶 + 香蕉"}, {kind:"meal", date:t, sub:"lunch", venue:"公司食堂", title:"番茄牛腩饭"},
+   {kind:"meal", date:d(-1), sub:"dinner", title:"晚饭：自己煮的番茄鸡蛋面", note:"有点咸，下次少放酱油"},
+   {kind:"skin", date:d(-1), sub:"换了新面霜第 3 天", note:"额头干的地方好一点了", img:"demo-2"}, {kind:"skin", date:d(-8), sub:"换之前", img:"demo-1"}].forEach(v => put("tracks", v));
+  // 小金库：收入、开销（有一笔待定）、想要的（一件标了 where:"japan"）
+  const ym = t.slice(0, 8);
+  [{kind:"in", amount:300, date:ym+"01", title:"这个月的零花钱"}, {kind:"out", amount:42.5, date:ym+"01", title:"一本画册", img:"demo-3"},
+   {kind:"out", amount:18, date:ym+"01", title:"电影票"}, {kind:"out", amount:65, date:ym+"01", title:"运动鞋（还在试）", pending:true}].forEach(v => put("ledger", v));
+  [{title:"一个好用的保温杯", price:"$35", note:"要能放进包侧袋", order:1, img:"demo-1"}, {title:"Muji 的帆布收纳筐", price:"约 ¥2,000", where:"japan", order:2},
+   {title:"拼图（1000 片）", note:"风景的那种", order:3}].forEach(v => put("wishes", v));
   put("routines", {title:"理发", everyDays:42, last:d(-40), bookLead:3, area:"me"});
   put("routines", {title:"给爸妈打电话", everyDays:7, last:d(-7), area:"people"});
   const snap = c => ({docs: Object.entries(store[c]).map(([id, v]) => ({id, data: () => ({...v})}))});
@@ -1274,11 +1599,16 @@ function demoDb(){
   db.collection("routines").onSnapshot(s => { routines = s.docs.map(d => ({id:d.id, ...d.data()})); loaded.routines = true; render(); }, () => {});
   db.collection("projects").onSnapshot(s => { projects = s.docs.map(d => ({id:d.id, ...d.data()})); render(); }, () => {});
   db.collection("tracks").onSnapshot(s => { tracks = s.docs.map(d => ({id:d.id, ...d.data()})); if (tab==="track") render(); }, () => {});
-  // meta/config：{title, areaNames:{partner:"…", pet:"…"}}。没有就用默认的「我的小本本」和默认分类名
+  db.collection("ledger").onSnapshot(s => { ledger = s.docs.map(d => ({id:d.id, ...d.data()})); if (tab==="jinku") render(); }, () => {});
+  db.collection("wishes").onSnapshot(s => { wishes = s.docs.map(d => ({id:d.id, ...d.data()})); if (tab==="jinku" || tab==="buy") render(); }, () => {});
+  // meta/config：{title, areaNames:{partner:"…", pet:"…"}, trackKinds:{…}, currency:"$", jinkuNote:"…"}。没有就用默认的「我的小本本」和默认分类名
   db.collection("meta").onSnapshot(s => { const mn = s.docs.find(d => d.id === "mail-notes"); mailNotes = (mn && (mn.data() || {}).entries) || [];
     const c = s.docs.find(d => d.id === "config"); if (!c){ render(); return; } const v = c.data() || {};
     if (v.title) { document.title = v.title; const h = document.getElementById("hubTitle"); if (h) h.textContent = v.title; }
     if (v.areaNames) { for (const [k, n] of Object.entries(v.areaNames)) { if (AREAS[k] && n) AREAS[k] = {...AREAS[k], name: n}; } }
+    if (v.trackKinds && typeof v.trackKinds === "object") { for (const [k, c] of Object.entries(v.trackKinds)) if (c && typeof c === "object") TRACK_KINDS[k] = {...(TRACK_KINDS[k] || {}), ...c}; }
+    if (typeof v.currency === "string" && v.currency) CUR = v.currency;
+    if (typeof v.jinkuNote === "string") JINKU_NOTE = v.jinkuNote;
     render(); }, () => {});
 })();
 </script>

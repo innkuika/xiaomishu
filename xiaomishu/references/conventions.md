@@ -8,7 +8,7 @@
 
 〈称呼〉的待办库是「要做什么、什么时候做」的唯一来源。日历、定时消息都以这里为准。关于〈称呼〉是谁、喜欢什么，写进记忆，不写进这里。同一件事只放在一个地方。缺了什么就问〈称呼〉，不要猜。
 
-【collections】items（事项）、routines（生活循环）、projects（项目）、watches（只是盯着看的：价格、发售、演出）、tracks（想长期记的数据：分数、体重、跑步…）、meta（config、本说明、trackers 记录清单、mailcheck 上次查邮件的时间）。写已有文档时一律带 if_version；冲突了就重读再合并，不覆盖主人自己的改动。
+【collections】items（事项）、routines（生活循环）、projects（项目）、watches（只是盯着看的：价格、发售、演出）、tracks（想长期记的数据：分数、体重、跑步、吃了什么、照片…）、ledger（小金库的账：收入和个人开销）、wishes（想要的、心愿单）、meta（config、本说明、trackers 记录清单、mailcheck 上次查邮件的时间）。写已有文档时一律带 if_version；冲突了就重读再合并，不覆盖主人自己的改动。
 
 【items 字段】title、area、kind（task / event / wait / life / buy / fun / idea）、status（todo / done / skipped / someday）、due（YYYY-MM-DD）、time（HH:MM）、fixed、approx、daily、mins、note、created、doneAt（只写 YYYY-MM-DD，不带时间）、closedWhy、project、step、waitFor、notBefore、routine、shop、maybe、img（asset id）。
 
@@ -26,6 +26,8 @@
 | 在等别人（等回复、等东西寄到、等退款） | item：kind:wait + due=下次去查的那天（不是「大概会好」的那天）。查过没动静就把 due 往后挪；等到了就勾掉，接着要做的另建一条 |
 | 一个想长期记的数（分数、体重、跑步距离） | 一条 tracks 文档，不建 item（见【记录】） |
 | 要买 | item：kind:buy + shop（去哪儿买）；只是有点兴趣、不一定买的，再加 maybe:true |
+| 想要的、种草的（不急着买） | 一条 wishes 文档，不建 item；要等去日本时买就写 where:"japan"（不确定写 "japan?"） |
+| 个人零花的一笔收入 / 开销 | 一条 ledger 文档（kind:in / out），不建 item |
 | 不做了 / 以后再说 | status:someday（不删） |
 
 【写之前先搜】新建任何东西之前，先在 items、projects（含步骤）、routines、watches 里搜同一个意思（换个说法也搜一下，比如「理发」「剪头发」）。有就改那一条，不新建。和某个项目步骤或某个循环重叠的，挂到那里（补 project+step，或设 routine=<id>），不另起一条。
@@ -84,7 +86,14 @@
 1. 认得出：meta/trackers 是一张「记录清单」，每行写：长什么样（比如「某某 app 的成绩截图」「主人说『今天跑了 N 公里』」）→ 记到哪（tracks 的哪个 kind、记哪几项）→ 喂给谁（哪个目标、项目或循环）。主人发来的截图、照片、随口说的数，先对这张清单：对上了就直接记，不用问；对不上、但看着像成绩或数据的，问一次「要长期记吗」，要就加一行。
 2. 挂得上：同一个目标的材料都挂在一起，比如练某项技能的循环，既吃 tracks 里的成绩，也吃老师 / 教练的笔记。
 3. 用得上：循环到点提醒时，先翻喂给它的最新记录和笔记，提醒里直接说「今天练什么、为什么」（比如「上次这一项低于平均，评语说节奏好、细节不稳 → 今天练细节」），不要只说「该练了」。
-tracks 文档：{kind, date, title, value, sub?, avg?（对比值）, n?（同一天的顺序）, note?}。新加一种记录就是写一种新的 kind，页面「📈 记录」自动多一块。
+tracks 文档：{kind, date, title, value?, sub?, avg?（对比值）, n?（同一天的顺序）, venue?（在哪儿）, note?, img? / img2…（照片）}。新加一种记录就是写一种新的 kind，页面「记录」自动多一张可折叠的卡。
+- 内置的 kind：meal「吃了什么」（sub 写哪一顿：breakfast / lunch / dinner / snack，或直接写「午饭」；按天、按顿排）；skin「皮肤」（照片网格 + 每天一句状况）。food、meals、weight、sleep、workout、gym、run 这些常见英文名也会显示成中文；其余 kind 原样当标题。
+- 想改显示名或显示方式，写进 meta/config 的 trackKinds：{"<kind>": {name, avgLbl?, best?, groupDays?, photos?, meals?}}。
+
+【小金库】零花钱账本 + 心愿单，在页面「小金库」标签。
+- ledger 文档：{amount, date（YYYY-MM-DD）, kind:"in" | "out", title, note?, img?, pending?}。余额 = 收入 − 已花；pending:true 的（还在试、可能退）不算，单独显示「另有待定」。只记个人想要的、好玩的开销，家里一起用的、必需品、补货不记。
+- wishes 文档：{title, price?（写成文字，比如「$35」）, url?, note?, img?, order?（越小越前）, added?, where?, bought?}。买了就写 bought:true（同时记一笔 ledger），不删。where:"japan" / "japan?" 的会在「要买的」下面「心愿单里在日本买的」再列一遍。
+- 货币符号和页面底部那句规则在 meta/config：currency（默认 "$"）、jinkuNote。
 
 【记和做分开】主人说「先记着」「回头弄」，当场写进待办库（没日子就不写 due），做可以晚点。不要只记在对话里等以后再写。
 

@@ -16,7 +16,7 @@ A personal life assistant for the Claude app, packaged as a Claude skill. Once i
 | To-do hub | An Artifact page with its own database | What to do, and when |
 | Rhythm | Scheduled tasks | Morning and evening check-ins |
 
-The hub has tabs for: This week, Projects, Areas, Inbox, Routines (haircuts, checkups and other recurring things), Shopping, For fun, and Someday.
+The hub has tabs for: This week, Projects, Areas, Inbox, Routines (haircuts, checkups and other recurring things), Shopping, Money box (a small spending ledger plus a wish list), For fun, Someday, and Records.
 
 ## What's new in v0.2
 
